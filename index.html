@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sujan ❤️</title>
+
+<style>
+/* Background */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* Blur background layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  width: 330px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4081;
+}
+
+p {
+  font-size: 18px;
+  color: #333;
+}
+
+/* Button */
+button {
+  margin-top: 20px;
+  padding: 10px 22px;
+  font-size: 16px;
+  background: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e73370;
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+
+/* Photo with heartbeat + glow */
+.photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 15px 0;
+  border: 5px solid #ff4081;
+  box-shadow: 0 0 20px rgba(255,64,129,0.6);
+  animation: heartbeat 1.5s infinite, glow 2s infinite;
+}
+
+/* Heartbeat animation */
+@keyframes heartbeat {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(1.08); }
+  40%  { transform: scale(1); }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Glow animation */
+@keyframes glow {
+  0% { box-shadow: 0 0 10px rgba(255,64,129,0.4); }
+  50% { box-shadow: 0 0 30px rgba(255,64,129,0.9); }
+  100% { box-shadow: 0 0 10px rgba(255,64,129,0.4); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-900px); opacity: 0; }
+}
+
+/* Letter */
+#letter {
+  display: none;
+  margin-top: 15px;
+  font-size: 16px;
+  color: #333;
+  min-height: 120px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🎉 Happy Birthday SUJAN 🎉</h1>
+
+  <!-- Photo (hidden initially) -->
+  <img src="sujan.jpg.jpeg" class="photo hidden" id="photo">
+
+  <p>To the most special person in my life ❤️</p>
+
+  <button onclick="showSurprise()">🎁 Open Surprise</button>
+
+  <div id="letter"></div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="mp3.sujan.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+/* Surprise function */
+function showSurprise() {
+  // play music
+  document.getElementById("bgMusic").play();
+
+  // show photo
+  document.getElementById("photo").classList.remove("hidden");
+
+  // typing effect
+  const text =
+    "Dear SUJAN ❤️\n\n" +
+    "You are the reason for my smile.\n" +
+    "Every moment with you is special.\n" +
+    "My world feels complete with you.\n\n" +
+    "Happy Birthday, my heartbeat 💖";
+
+  let i = 0;
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+  letter.innerHTML = "";
+
+  function typeWriter() {
+    if (i < text.length) {
+      letter.innerHTML +=
+        text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 50);
+    }
+  }
+  typeWriter();
+}
+
+/* Floating hearts generator */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
